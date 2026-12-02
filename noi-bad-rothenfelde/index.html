@@ -11,6 +11,13 @@
 <meta name="theme-color" content="#f4f0ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d10" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c8382a'/%3E%3Ctext x='32' y='41' font-family='-apple-system,Helvetica,Arial,sans-serif' font-size='24' font-weight='800' text-anchor='middle' fill='white'%3ENOI%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="NOI">
+<!-- Vorschau beim Teilen (WhatsApp, iMessage); og:image erst mit endgültiger Domain ergänzen -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="NOI Ristorante Pizzeria · Bad Rothenfelde">
+<meta property="og:description" content="Familiengeführte Pizzeria im Fachwerkhaus. Ofenfrische Pizza, Pasta und hausgemachtes Tiramisu. Di–Sa ab 17:30 Uhr.">
 <script>
   // Theme vor dem ersten Rendern setzen (kein Aufblitzen)
   (function () {
@@ -89,7 +96,7 @@
   --blob-2: #9ed9b0;
   --blob-3: #ffd79a;
   --blob-4: #f5b3c8;
-  --blob-opacity: .55;
+  --blob-opacity: .62;
 
   --r-xl: 34px;
   --r-lg: 26px;
@@ -132,7 +139,7 @@
   --blob-2: #1f6b44;
   --blob-3: #8a5a12;
   --blob-4: #6a2647;
-  --blob-opacity: .42;
+  --blob-opacity: .5;
 }
 
 /* ==========================================================================
@@ -165,18 +172,17 @@ p { margin: 0; }
 
 /* Farbiger Hintergrund, den das Glas bricht */
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* Weiche Farbflächen als radiale Verläufe: kein Blur-Filter, keine Dauer-Animation.
+   So muss das Glas darüber nur beim Scrollen neu berechnet werden, nicht in jedem Frame. */
 .backdrop i {
-  position: absolute; border-radius: 50%; filter: blur(70px); opacity: var(--blob-opacity);
-  transition: background-color .6s var(--ease), opacity .6s var(--ease);
-  will-change: transform;
+  position: absolute; border-radius: 50%; opacity: var(--blob-opacity);
+  background: radial-gradient(closest-side, var(--c) 0%, var(--c) 35%, transparent 100%);
+  transition: opacity .6s var(--ease);
 }
-.backdrop i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -16vmax; background: var(--blob-1); animation: drift1 26s ease-in-out infinite alternate; }
-.backdrop i:nth-child(2) { width: 46vmax; height: 46vmax; right: -16vmax; top: 18vh; background: var(--blob-2); animation: drift2 30s ease-in-out infinite alternate; }
-.backdrop i:nth-child(3) { width: 40vmax; height: 40vmax; left: 18vw; bottom: -18vmax; background: var(--blob-3); animation: drift3 34s ease-in-out infinite alternate; }
-.backdrop i:nth-child(4) { width: 30vmax; height: 30vmax; right: 10vw; bottom: 8vh; background: var(--blob-4); animation: drift1 38s ease-in-out infinite alternate-reverse; }
-@keyframes drift1 { to { transform: translate(8vw, 6vh) scale(1.08); } }
-@keyframes drift2 { to { transform: translate(-10vw, 8vh) scale(.94); } }
-@keyframes drift3 { to { transform: translate(6vw, -10vh) scale(1.1); } }
+.backdrop i:nth-child(1) { --c: var(--blob-1); width: 70vmax; height: 70vmax; left: -24vmax; top: -26vmax; }
+.backdrop i:nth-child(2) { --c: var(--blob-2); width: 62vmax; height: 62vmax; right: -24vmax; top: 10vh; }
+.backdrop i:nth-child(3) { --c: var(--blob-3); width: 56vmax; height: 56vmax; left: 12vw; bottom: -26vmax; }
+.backdrop i:nth-child(4) { --c: var(--blob-4); width: 42vmax; height: 42vmax; right: 6vw; bottom: 0; }
 
 /* ==========================================================================
    Liquid Glass
@@ -335,7 +341,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
   -webkit-mask-image: radial-gradient(120% 90% at 50% 50%, #000 40%, transparent 85%);
   mask-image: radial-gradient(120% 90% at 50% 50%, #000 40%, transparent 85%);
 }
-.mosaic .col { display: flex; flex-direction: column; gap: 18px; padding-bottom: 18px; animation: rise 60s linear infinite; }
+.mosaic .col { display: flex; flex-direction: column; gap: 18px; padding-bottom: 18px; animation: rise 60s linear infinite; will-change: transform; }
+.mosaic.paused .col { animation-play-state: paused; }
 .mosaic .col:nth-child(even) { animation-direction: reverse; animation-duration: 70s; }
 .mosaic img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 24px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45); }
 @keyframes rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
@@ -522,14 +529,14 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 
 .lightbox {
   position: fixed;
-  width: min(92vw, 760px); max-height: 92vh; padding: 12px; border: 0; border-radius: 30px;
+  width: min(94vw, 980px); max-height: 94vh; padding: 12px; border: 0; border-radius: 30px;
   color: var(--text); overflow: visible;
 }
 .lightbox::backdrop { background: rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .lightbox[open] { animation: pop .45s var(--spring); }
 @keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 .lightbox figure { margin: 0; }
-.lightbox img { width: 100%; max-height: calc(92vh - 90px); object-fit: contain; border-radius: 20px; background: #000; }
+.lightbox img { width: 100%; max-height: calc(94vh - 90px); object-fit: contain; border-radius: 20px; background: #000; }
 .lightbox figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 8px 4px; font-size: 15px; color: var(--text-2); }
 .lb-btns { display: flex; gap: 8px; }
 .icon-btn {
@@ -554,6 +561,8 @@ section { padding: clamp(72px, 10vw, 128px) 0; }
 .in .bar i, .no-anim .bar i { width: var(--w); }
 .score .cnt { font-size: 14px; color: var(--text-3); }
 .rank-note { font-size: 14px; color: var(--text-3); margin-bottom: 34px; }
+.rank-note a { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.rank-note a:hover { text-decoration: underline; }
 .quotes { columns: 3 280px; column-gap: 14px; }
 .quote-card { break-inside: avoid; margin: 0 0 14px; padding: 24px; border-radius: var(--r-lg); }
 .quote-card blockquote { margin: 0; font-size: 18px; line-height: 1.45; letter-spacing: -.01em; }
@@ -652,6 +661,8 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
   .mosaic { grid-template-columns: repeat(3, 1fr); gap: 12px; inset: -10% -25%; }
   .mosaic .col { gap: 12px; padding-bottom: 12px; }
   .mosaic .col:nth-child(4) { display: none; }
+  .status { font-size: 13px; text-align: center; }
+  #status-text { text-wrap: balance; }
   .hero { padding: 100px 0 110px; }
   .hero-cta .btn { flex: 1 1 100%; }
   .highlights { margin-top: -56px; }
@@ -777,54 +788,55 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
 
 <!-- Hero -->
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <!-- Mosaik: auf dem Handy bewusst kleinere sizes, damit die 480er-Bilder reichen (Deko, spart ca. 250 KB) -->
   <div class="mosaic" aria-hidden="true">
     <div class="col">
-      <img src="img/pizza-spinat-garnelen.jpg" alt="" width="241" height="319">
-      <img src="img/innen-stube.jpg" alt="" width="241" height="321">
-      <img src="img/caprese.jpg" alt="" width="242" height="322">
-      <img src="img/pizza-spinat-garnelen.jpg" alt="" width="241" height="319">
-      <img src="img/innen-stube.jpg" alt="" width="241" height="321">
-      <img src="img/caprese.jpg" alt="" width="242" height="322">
+      <img decoding="async" src="img/pizza-spinat-garnelen-480.webp" srcset="img/pizza-spinat-garnelen-480.webp 480w, img/pizza-spinat-garnelen-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="635">
+      <img decoding="async" src="img/innen-stube-480.webp" srcset="img/innen-stube-480.webp 480w, img/innen-stube-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
+      <img decoding="async" src="img/caprese-480.webp" srcset="img/caprese-480.webp 480w, img/caprese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
+      <img decoding="async" src="img/pizza-spinat-garnelen-480.webp" srcset="img/pizza-spinat-garnelen-480.webp 480w, img/pizza-spinat-garnelen-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="635">
+      <img decoding="async" src="img/innen-stube-480.webp" srcset="img/innen-stube-480.webp 480w, img/innen-stube-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
+      <img decoding="async" src="img/caprese-480.webp" srcset="img/caprese-480.webp 480w, img/caprese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
     </div>
     <div class="col">
-      <img src="img/pizza-rucola-kaese.jpg" alt="" width="240" height="322">
-      <img src="img/antipasti.jpg" alt="" width="239" height="322">
-      <img src="img/pizza-kapern.jpg" alt="" width="241" height="321">
-      <img src="img/pizza-rucola-kaese.jpg" alt="" width="240" height="322">
-      <img src="img/antipasti.jpg" alt="" width="239" height="322">
-      <img src="img/pizza-kapern.jpg" alt="" width="241" height="321">
+      <img decoding="async" src="img/pizza-rucola-kaese-480.webp" srcset="img/pizza-rucola-kaese-480.webp 480w, img/pizza-rucola-kaese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="644">
+      <img decoding="async" src="img/antipasti-480.webp" srcset="img/antipasti-480.webp 480w, img/antipasti-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="647">
+      <img decoding="async" src="img/pizza-kapern-480.webp" srcset="img/pizza-kapern-480.webp 480w, img/pizza-kapern-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
+      <img decoding="async" src="img/pizza-rucola-kaese-480.webp" srcset="img/pizza-rucola-kaese-480.webp 480w, img/pizza-rucola-kaese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="644">
+      <img decoding="async" src="img/antipasti-480.webp" srcset="img/antipasti-480.webp 480w, img/antipasti-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="647">
+      <img decoding="async" src="img/pizza-kapern-480.webp" srcset="img/pizza-kapern-480.webp 480w, img/pizza-kapern-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
     </div>
     <div class="col">
-      <img src="img/bruschetta.jpg" alt="" width="241" height="322">
-      <img src="img/pizza-oliven.jpg" alt="" width="240" height="426">
-      <img src="img/innen-leuchter.jpg" alt="" width="241" height="321">
-      <img src="img/bruschetta.jpg" alt="" width="241" height="322">
-      <img src="img/pizza-oliven.jpg" alt="" width="240" height="426">
-      <img src="img/innen-leuchter.jpg" alt="" width="241" height="321">
+      <img decoding="async" src="img/bruschetta-480.webp" srcset="img/bruschetta-480.webp 480w, img/bruschetta-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="641">
+      <img decoding="async" src="img/pizza-oliven-480.webp" srcset="img/pizza-oliven-480.webp 480w, img/pizza-oliven-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="852">
+      <img decoding="async" src="img/innen-leuchter-480.webp" srcset="img/innen-leuchter-480.webp 480w, img/innen-leuchter-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
+      <img decoding="async" src="img/bruschetta-480.webp" srcset="img/bruschetta-480.webp 480w, img/bruschetta-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="641">
+      <img decoding="async" src="img/pizza-oliven-480.webp" srcset="img/pizza-oliven-480.webp 480w, img/pizza-oliven-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="852">
+      <img decoding="async" src="img/innen-leuchter-480.webp" srcset="img/innen-leuchter-480.webp 480w, img/innen-leuchter-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="639">
     </div>
     <div class="col">
-      <img src="img/pizza-salami.jpg" alt="" width="242" height="321">
-      <img src="img/arancini.jpg" alt="" width="241" height="322">
-      <img src="img/pizza-kaese.jpg" alt="" width="238" height="321">
-      <img src="img/pizza-salami.jpg" alt="" width="242" height="321">
-      <img src="img/arancini.jpg" alt="" width="241" height="322">
-      <img src="img/pizza-kaese.jpg" alt="" width="238" height="321">
+      <img decoding="async" loading="lazy" src="img/pizza-salami-480.webp" srcset="img/pizza-salami-480.webp 480w, img/pizza-salami-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="637">
+      <img decoding="async" loading="lazy" src="img/arancini-480.webp" srcset="img/arancini-480.webp 480w, img/arancini-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="641">
+      <img decoding="async" loading="lazy" src="img/pizza-kaese-480.webp" srcset="img/pizza-kaese-480.webp 480w, img/pizza-kaese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="647">
+      <img decoding="async" loading="lazy" src="img/pizza-salami-480.webp" srcset="img/pizza-salami-480.webp 480w, img/pizza-salami-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="637">
+      <img decoding="async" loading="lazy" src="img/arancini-480.webp" srcset="img/arancini-480.webp 480w, img/arancini-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="641">
+      <img decoding="async" loading="lazy" src="img/pizza-kaese-480.webp" srcset="img/pizza-kaese-480.webp 480w, img/pizza-kaese-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="647">
     </div>
     <div class="col">
-      <img src="img/spaghetti.jpg" alt="" width="243" height="322">
-      <img src="img/pizza-zwiebeln.jpg" alt="" width="238" height="426">
-      <img src="img/innen-tafel.jpg" alt="" width="239" height="321">
-      <img src="img/spaghetti.jpg" alt="" width="243" height="322">
-      <img src="img/pizza-zwiebeln.jpg" alt="" width="238" height="426">
-      <img src="img/innen-tafel.jpg" alt="" width="239" height="321">
+      <img decoding="async" loading="lazy" src="img/spaghetti-480.webp" srcset="img/spaghetti-480.webp 480w, img/spaghetti-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="636">
+      <img decoding="async" loading="lazy" src="img/pizza-zwiebeln-480.webp" srcset="img/pizza-zwiebeln-480.webp 480w, img/pizza-zwiebeln-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="859">
+      <img decoding="async" loading="lazy" src="img/innen-tafel-480.webp" srcset="img/innen-tafel-480.webp 480w, img/innen-tafel-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="645">
+      <img decoding="async" loading="lazy" src="img/spaghetti-480.webp" srcset="img/spaghetti-480.webp 480w, img/spaghetti-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="636">
+      <img decoding="async" loading="lazy" src="img/pizza-zwiebeln-480.webp" srcset="img/pizza-zwiebeln-480.webp 480w, img/pizza-zwiebeln-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="859">
+      <img decoding="async" loading="lazy" src="img/innen-tafel-480.webp" srcset="img/innen-tafel-480.webp 480w, img/innen-tafel-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="645">
     </div>
     <div class="col">
-      <img src="img/pizza-rucola.jpg" alt="" width="408" height="306">
-      <img src="img/tisch.jpg" alt="" width="241" height="323">
-      <img src="img/fleisch.jpg" alt="" width="428" height="322">
-      <img src="img/pizza-rucola.jpg" alt="" width="408" height="306">
-      <img src="img/tisch.jpg" alt="" width="241" height="323">
-      <img src="img/fleisch.jpg" alt="" width="428" height="322">
+      <img decoding="async" loading="lazy" src="img/pizza-rucola-480.webp" srcset="img/pizza-rucola-480.webp 480w, img/pizza-rucola-960.webp 960w, img/pizza-rucola-1600.webp 1600w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="360">
+      <img decoding="async" loading="lazy" src="img/tisch-480.webp" srcset="img/tisch-480.webp 480w, img/tisch-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="643">
+      <img decoding="async" loading="lazy" src="img/fleisch-480.webp" srcset="img/fleisch-480.webp 480w, img/fleisch-960.webp 960w, img/fleisch-1600.webp 1600w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="361">
+      <img decoding="async" loading="lazy" src="img/pizza-rucola-480.webp" srcset="img/pizza-rucola-480.webp 480w, img/pizza-rucola-960.webp 960w, img/pizza-rucola-1600.webp 1600w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="360">
+      <img decoding="async" loading="lazy" src="img/tisch-480.webp" srcset="img/tisch-480.webp 480w, img/tisch-960.webp 960w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="643">
+      <img decoding="async" loading="lazy" src="img/fleisch-480.webp" srcset="img/fleisch-480.webp 480w, img/fleisch-960.webp 960w, img/fleisch-1600.webp 1600w" sizes="(max-width: 720px) 32vw, (max-width: 980px) 26vw, (max-width: 1240px) 22vw, 18vw" alt="" width="480" height="361">
     </div>
   </div>
 
@@ -1032,10 +1044,10 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
       </div>
     </div>
     <div class="photo-stack reveal" aria-label="Eindrücke aus dem Restaurant" role="group">
-      <figure class="glass"><img src="img/innen-theke.jpg" alt="Gastraum mit Fachwerk und Theke" width="301" height="400" loading="lazy"></figure>
-      <figure class="glass"><img src="img/aussen-terrasse.jpg" alt="Außenansicht des NOI mit Sitzplätzen im Freien" width="429" height="321" loading="lazy"></figure>
-      <figure class="glass"><img src="img/innen-tafel.jpg" alt="Lange, festlich gedeckte Tafel" width="239" height="321" loading="lazy"></figure>
-      <figure class="glass"><img src="img/deko-noi.jpg" alt="Dekoration mit NOI-Schriftzug" width="303" height="305" loading="lazy"></figure>
+      <figure class="glass"><img decoding="async" src="img/innen-theke-960.webp" srcset="img/innen-theke-480.webp 480w, img/innen-theke-960.webp 960w, img/innen-theke-1204.webp 1204w" sizes="(max-width: 980px) 60vw, 330px" alt="Gastraum mit Fachwerk und Theke" width="960" height="1276" loading="lazy"></figure>
+      <figure class="glass"><img decoding="async" src="img/aussen-terrasse-960.webp" srcset="img/aussen-terrasse-480.webp 480w, img/aussen-terrasse-960.webp 960w, img/aussen-terrasse-1600.webp 1600w" sizes="(max-width: 980px) 60vw, 330px" alt="Außenansicht des NOI mit Sitzplätzen im Freien" width="960" height="718" loading="lazy"></figure>
+      <figure class="glass"><img decoding="async" src="img/innen-tafel-960.webp" srcset="img/innen-tafel-480.webp 480w, img/innen-tafel-960.webp 960w" sizes="(max-width: 980px) 60vw, 330px" alt="Lange, festlich gedeckte Tafel" width="960" height="1289" loading="lazy"></figure>
+      <figure class="glass"><img decoding="async" src="img/deko-noi-960.webp" srcset="img/deko-noi-480.webp 480w, img/deko-noi-960.webp 960w, img/deko-noi-1212.webp 1212w" sizes="(max-width: 980px) 60vw, 330px" alt="Dekoration mit NOI-Schriftzug" width="960" height="966" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -1049,24 +1061,24 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
       <p>Tippen Sie auf ein Bild, um es groß anzusehen.</p>
     </header>
     <div class="gallery reveal" id="gallery">
-      <button type="button"><img src="img/pizza-rucola.jpg" alt="Pizza mit frischem Rucola" width="408" height="306" loading="lazy"></button>
-      <button type="button"><img src="img/innen-leuchter.jpg" alt="Gastraum mit Kronleuchter" width="241" height="321" loading="lazy"></button>
-      <button type="button"><img src="img/spaghetti-garnelen.jpg" alt="Spaghetti mit Garnelen und Kirschtomaten" width="429" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/pizza-oliven.jpg" alt="Pizza mit Oliven" width="240" height="426" loading="lazy"></button>
-      <button type="button"><img src="img/antipasti.jpg" alt="Antipasti-Platte" width="239" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/aussen-terrasse.jpg" alt="Außenansicht mit Sitzplätzen im Freien" width="429" height="321" loading="lazy"></button>
-      <button type="button"><img src="img/pizza-rucola-kaese.jpg" alt="Pizza mit Rucola und Käse" width="240" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/caprese.jpg" alt="Tomate und Mozzarella auf Rucola" width="242" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/fleisch.jpg" alt="Fleischgericht mit Sauce" width="428" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/innen-stube.jpg" alt="Gemütliche Stube mit Fachwerk" width="241" height="321" loading="lazy"></button>
-      <button type="button"><img src="img/bruschetta.jpg" alt="Bruschetta mit Tomaten" width="241" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/pasta-ueberbacken.jpg" alt="Überbackene Pasta" width="426" height="320" loading="lazy"></button>
-      <button type="button"><img src="img/pizza-zwiebeln.jpg" alt="Pizza mit Zwiebeln und Oliven" width="238" height="426" loading="lazy"></button>
-      <button type="button"><img src="img/arancini.jpg" alt="Frittierte Reisbällchen" width="241" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/tisch.jpg" alt="Gedeckter Tisch mit Karo-Tischdecke" width="241" height="323" loading="lazy"></button>
-      <button type="button"><img src="img/pizza-spinat-garnelen.jpg" alt="Pizza mit Garnelen und Spinat" width="241" height="319" loading="lazy"></button>
-      <button type="button"><img src="img/spaghetti.jpg" alt="Spaghetti" width="243" height="322" loading="lazy"></button>
-      <button type="button"><img src="img/pizza-kaese.jpg" alt="Pizza frisch aus dem Ofen" width="238" height="321" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-rucola-1600.webp" decoding="async" src="img/pizza-rucola-960.webp" srcset="img/pizza-rucola-480.webp 480w, img/pizza-rucola-960.webp 960w, img/pizza-rucola-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza mit frischem Rucola" width="960" height="720" loading="lazy"></button>
+      <button type="button"><img data-full="img/innen-leuchter-960.webp" decoding="async" src="img/innen-leuchter-960.webp" srcset="img/innen-leuchter-480.webp 480w, img/innen-leuchter-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Gastraum mit Kronleuchter" width="960" height="1279" loading="lazy"></button>
+      <button type="button"><img data-full="img/spaghetti-garnelen-1600.webp" decoding="async" src="img/spaghetti-garnelen-960.webp" srcset="img/spaghetti-garnelen-480.webp 480w, img/spaghetti-garnelen-960.webp 960w, img/spaghetti-garnelen-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Spaghetti mit Garnelen und Kirschtomaten" width="960" height="721" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-oliven-960.webp" decoding="async" src="img/pizza-oliven-960.webp" srcset="img/pizza-oliven-480.webp 480w, img/pizza-oliven-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza mit Oliven" width="960" height="1704" loading="lazy"></button>
+      <button type="button"><img data-full="img/antipasti-960.webp" decoding="async" src="img/antipasti-960.webp" srcset="img/antipasti-480.webp 480w, img/antipasti-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Antipasti-Platte" width="960" height="1293" loading="lazy"></button>
+      <button type="button"><img data-full="img/aussen-terrasse-1600.webp" decoding="async" src="img/aussen-terrasse-960.webp" srcset="img/aussen-terrasse-480.webp 480w, img/aussen-terrasse-960.webp 960w, img/aussen-terrasse-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Außenansicht mit Sitzplätzen im Freien" width="960" height="718" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-rucola-kaese-960.webp" decoding="async" src="img/pizza-rucola-kaese-960.webp" srcset="img/pizza-rucola-kaese-480.webp 480w, img/pizza-rucola-kaese-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza mit Rucola und Käse" width="960" height="1288" loading="lazy"></button>
+      <button type="button"><img data-full="img/caprese-960.webp" decoding="async" src="img/caprese-960.webp" srcset="img/caprese-480.webp 480w, img/caprese-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Tomate und Mozzarella auf Rucola" width="960" height="1277" loading="lazy"></button>
+      <button type="button"><img data-full="img/fleisch-1600.webp" decoding="async" src="img/fleisch-960.webp" srcset="img/fleisch-480.webp 480w, img/fleisch-960.webp 960w, img/fleisch-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Fleischgericht mit Sauce" width="960" height="722" loading="lazy"></button>
+      <button type="button"><img data-full="img/innen-stube-960.webp" decoding="async" src="img/innen-stube-960.webp" srcset="img/innen-stube-480.webp 480w, img/innen-stube-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Gemütliche Stube mit Fachwerk" width="960" height="1279" loading="lazy"></button>
+      <button type="button"><img data-full="img/bruschetta-960.webp" decoding="async" src="img/bruschetta-960.webp" srcset="img/bruschetta-480.webp 480w, img/bruschetta-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Bruschetta mit Tomaten" width="960" height="1283" loading="lazy"></button>
+      <button type="button"><img data-full="img/pasta-ueberbacken-1600.webp" decoding="async" src="img/pasta-ueberbacken-960.webp" srcset="img/pasta-ueberbacken-480.webp 480w, img/pasta-ueberbacken-960.webp 960w, img/pasta-ueberbacken-1600.webp 1600w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Überbackene Pasta" width="960" height="721" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-zwiebeln-960.webp" decoding="async" src="img/pizza-zwiebeln-960.webp" srcset="img/pizza-zwiebeln-480.webp 480w, img/pizza-zwiebeln-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza mit Zwiebeln und Oliven" width="960" height="1718" loading="lazy"></button>
+      <button type="button"><img data-full="img/arancini-960.webp" decoding="async" src="img/arancini-960.webp" srcset="img/arancini-480.webp 480w, img/arancini-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Frittierte Reisbällchen" width="960" height="1283" loading="lazy"></button>
+      <button type="button"><img data-full="img/tisch-960.webp" decoding="async" src="img/tisch-960.webp" srcset="img/tisch-480.webp 480w, img/tisch-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Gedeckter Tisch mit Karo-Tischdecke" width="960" height="1287" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-spinat-garnelen-960.webp" decoding="async" src="img/pizza-spinat-garnelen-960.webp" srcset="img/pizza-spinat-garnelen-480.webp 480w, img/pizza-spinat-garnelen-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza mit Garnelen und Spinat" width="960" height="1271" loading="lazy"></button>
+      <button type="button"><img data-full="img/spaghetti-960.webp" decoding="async" src="img/spaghetti-960.webp" srcset="img/spaghetti-480.webp 480w, img/spaghetti-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Spaghetti" width="960" height="1272" loading="lazy"></button>
+      <button type="button"><img data-full="img/pizza-kaese-960.webp" decoding="async" src="img/pizza-kaese-960.webp" srcset="img/pizza-kaese-480.webp 480w, img/pizza-kaese-960.webp 960w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 1000px) 46vw, 280px" alt="Pizza frisch aus dem Ofen" width="960" height="1295" loading="lazy"></button>
     </div>
     <p class="credit">Fotos: Gästefotos aus öffentlichen Bewertungsportalen.</p>
   </div>
@@ -1097,7 +1109,7 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
       <div class="score glass reveal"><span class="src">Google</span><span class="num">4,8<small> / 5</small></span><div class="bar" aria-hidden="true"><i style="--w:96%"></i></div><span class="cnt">518 Bewertungen</span></div>
       <div class="score glass reveal"><span class="src">Facebook</span><span class="num">5,0<small> / 5</small></span><div class="bar" aria-hidden="true"><i style="--w:100%"></i></div><span class="cnt">25 Bewertungen</span></div>
     </div>
-    <p class="rank-note reveal">Stand: Dezember 2026 · laut Restaurant Guru auf Platz 5 der Restaurants in Bad Rothenfelde.</p>
+    <p class="rank-note reveal">Stand: Dezember 2026 · laut Restaurant Guru auf Platz 5 der Restaurants in Bad Rothenfelde. <a href="https://www.google.com/maps/search/?api=1&amp;query=NOI%20Ristorante%20Pizzeria%2C%20Birkenstra%C3%9Fe%202%2C%2049214%20Bad%20Rothenfelde" target="_blank" rel="noopener">Alle Bewertungen auf Google ansehen</a></p>
     <div class="quotes">
       <figure class="quote-card glass reveal">
         <blockquote>Essen 10/10, beste Pizza, die ich je gegessen habe.</blockquote>
@@ -1220,10 +1232,13 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
   /* ---------- Darstellung: Automatisch / Hell / Dunkel ---------- */
   var mq = window.matchMedia('(prefers-color-scheme: dark)');
   var radios = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+  var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
   function applyTheme(pref) {
     var dark = pref === 'dark' || (pref === 'auto' && mq.matches);
     root.setAttribute('data-theme', dark ? 'dark' : 'light');
     root.setAttribute('data-theme-pref', pref);
+    // Browserleiste (Safari, Chrome Android) passend zur gewählten Darstellung färben
+    for (var m = 0; m < themeMetas.length; m++) themeMetas[m].setAttribute('content', dark ? '#0c0d10' : '#f4f0ea');
     radios.forEach(function (b) {
       var on = b.getAttribute('data-theme-set') === pref;
       b.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -1351,18 +1366,24 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
   var lbCap = document.getElementById('lb-cap');
   var items = Array.prototype.slice.call(document.querySelectorAll('#gallery button'));
   var idx = 0, opener = null;
+  function fullSrc(j) {
+    var img = items[(j + items.length) % items.length].querySelector('img');
+    return img.getAttribute('data-full') || img.currentSrc || img.getAttribute('src');
+  }
   function show(i) {
     idx = (i + items.length) % items.length;
     var img = items[idx].querySelector('img');
-    lbImg.src = img.getAttribute('src');
+    lbImg.src = fullSrc(idx);
     lbImg.alt = img.alt;
     lbCap.textContent = img.alt + ' · ' + (idx + 1) + ' / ' + items.length;
+    // Nachbarbilder vorladen, damit das Blättern ohne Wartezeit geht
+    [idx - 1, idx + 1].forEach(function (j) { var pre = new Image(); pre.src = fullSrc(j); });
   }
   var canDialog = typeof dlg.showModal === 'function';
   items.forEach(function (b, i) {
     b.setAttribute('aria-label', 'Bild vergrößern: ' + b.querySelector('img').alt);
     b.addEventListener('click', function () {
-      if (!canDialog) { window.open(b.querySelector('img').src, '_blank', 'noopener'); return; }
+      if (!canDialog) { window.open(fullSrc(i), '_blank', 'noopener'); return; }
       opener = b; show(i); dlg.showModal();
     });
   });
@@ -1391,21 +1412,24 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
   /* ---------- Aktiver Navigationspunkt ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a, .tabbar a'));
   var sections = ['karte', 'ueber-uns', 'galerie', 'stimmen', 'besuch'].map(function (id) { return document.getElementById(id); });
-  function markNav() {
-    var y = window.scrollY + window.innerHeight * 0.35;
-    var cur = null;
-    sections.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+  function setCurrent(cur) {
     links.forEach(function (a) {
-      if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      if (cur && a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
   }
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { markNav(); ticking = false; });
-  }, { passive: true });
-  markNav();
+  if ('IntersectionObserver' in window) {
+    // Aktiv ist der Abschnitt, der die Linie bei 35 % der Fensterhöhe kreuzt
+    var navIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) setCurrent(en.target.id); });
+    }, { rootMargin: '-35% 0px -65% 0px' });
+    var hero = document.getElementById('top');
+    sections.concat(hero).forEach(function (s) { navIo.observe(s); });
+    var mosaic = document.querySelector('.mosaic');
+    var heroIo = new IntersectionObserver(function (entries) {
+      if (mosaic) mosaic.classList.toggle('paused', !entries[0].isIntersecting);
+    });
+    heroIo.observe(hero);
+  }
 
   /* ---------- Einblenden ---------- */
   var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
@@ -1430,8 +1454,10 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
 
   /* ---------- Glanzlicht folgt dem Zeiger ---------- */
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var last = null;
-    document.addEventListener('pointermove', function (e) {
+    var last = null, pending = null, raf = 0;
+    function sheen() {
+      raf = 0;
+      var e = pending;
       var g = e.target.closest ? e.target.closest('.glass') : null;
       if (last && last !== g) { last.style.removeProperty('--mx'); last.style.removeProperty('--my'); }
       last = g;
@@ -1439,6 +1465,10 @@ footer { padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); }
       var r = g.getBoundingClientRect();
       g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
       g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+    document.addEventListener('pointermove', function (e) {
+      pending = e;
+      if (!raf) raf = requestAnimationFrame(sheen);
     }, { passive: true });
   }
 })();
