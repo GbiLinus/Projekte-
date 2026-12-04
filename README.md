@@ -9,4 +9,6 @@ Sammlung aller Projekte, die mit Claude erstellt wurden. Jedes Projekt liegt in 
 | Sölden – Wir kommen! (Website) | [`homepage/`](homepage/) | 24.09.2026 | Blau-weiße Winter-Website mit Schneefall, Lichterkette und den 25 Sölden-Ideen, Beispielwoche und Checkliste. Live: https://gbilinus.github.io/Projekte-/homepage/ · Neu erzeugen nach Änderungen am Guide: `python3 homepage/build.py` |
 | NOI Bad Rothenfelde (Website-Entwurf) | [`noi-bad-rothenfelde/`](noi-bad-rothenfelde/) | 02.12.2026 | Konzept-Website für die Pizzeria NOI in Bad Rothenfelde im Liquid-Glass-Stil, mit Hell-/Dunkelmodus, Allergen-Schaltern, Live-Öffnungsstatus und Galerie. Offene Punkte vor Veröffentlichung: siehe Projekt-README. |
 
-Nicht hier: Die Kommunalwahl 2026 ist ein eigenes Projekt im Repository `kommunalwahl-2026`.
+Nicht hier:
+- Die Kommunalwahl 2026 ist ein eigenes Projekt im Repository `kommunalwahl-2026`.
+- Der Klamotten-Shop liegt im eigenen Repository [`Shop.Linus`](https://github.com/GbiLinus/Shop.Linus).
