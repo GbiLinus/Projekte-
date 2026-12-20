@@ -32,3 +32,20 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "skyboost-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// Optional: test together with other mods, e.g. ./gradlew runClientGameTest -PextraMods=/path/a.jar,/path/b.jar
+if (project.hasProperty("extraMods")) {
+	dependencies {
+		gametestRuntimeOnly files(project.property("extraMods").toString().split(","))
+	}
+}

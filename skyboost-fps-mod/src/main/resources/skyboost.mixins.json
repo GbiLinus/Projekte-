@@ -6,6 +6,7 @@
 		"BlockEntityRenderDispatcherMixin",
 		"EntityRenderDispatcherMixin",
 		"FramerateLimitTrackerMixin",
+		"LevelExtractorMixin",
 		"ParticleEngineMixin"
 	],
 	"injectors": {
